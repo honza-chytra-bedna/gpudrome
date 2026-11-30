@@ -21,6 +21,8 @@ serving config that lives in git, and an audit ledger.
 and its interfaces may change. Read [SECURITY.md](SECURITY.md) before listening
 on anything but loopback.
 
+![The terminal board: running jobs, GPU load, temperature and power, and the queue ahead (simulated data)](docs/img/board.svg)
+
 > The CLI installs twice: under the product name and as the short `gdr`. It is deliberately not
 > `gd`, which Oh My Zsh's and Prezto's git plugins alias to `git diff` / `git ls-files` and would
 > silently win. Without those plugins you can add the alias yourself.
