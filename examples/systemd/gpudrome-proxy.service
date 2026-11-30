@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0
+# The request lane, a separate unit on purpose: restarting the manager must not
+# cut requests. Stopping it waits for the requests already admitted.
+[Unit]
+Description=gpudrome request-lane proxy
+
+[Service]
+Type=exec
+WorkingDirectory=%h/gpudrome
+ExecStart=%h/gpudrome/.venv/bin/python -m gpudrome.proxy
+Restart=always
+RestartSec=3
+TimeoutStopSec=infinity
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,65 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* The Machine Room look. */
+Screen { background: $background; color: $foreground; }
+.cli { height: auto; max-height: 3; padding: 0 1; background: $surface; color: $foreground; }
+
+/* engraved panels: a tall rule above, the legend cut into it */
+.panel, .col { border: round $line; border-title-color: $primary; border-title-style: bold; padding: 0 1; background: $surface; }
+.col:focus-within { border: round $primary; }
+
+Button.key { min-width: 0; width: auto; height: 1; margin: 0 1 0 0; padding: 0 1; border: none; background: $panel; color: $foreground; }
+Button.key:hover { background: $primary; color: $on-primary; }
+
+/* ---- connect ---- */
+#brand { height: 1; padding: 0 1; background: $panel; }
+#connect { align-horizontal: center; padding: 0 1; }
+#connect .panel { height: auto; width: 100%; max-width: 76; margin: 1 0 0 0; }
+#connect .label { margin: 1 0 0 0; }
+#connect Input { width: 100%; background: $panel; padding: 0 1; }
+#connect Input:focus { background-tint: $primary 15%; }
+#targets { height: auto; max-height: 8; border: none; padding: 0; background: $surface; }
+.buttons { height: auto; margin: 1 0 0 0; }
+.buttons Button { margin: 0 2 0 0; min-width: 8; }
+.buttons Button:focus { text-style: bold underline; }
+
+/* ---- board ---- */
+#top { height: auto; padding: 0 1; background: $panel; }
+#tabs { display: none; height: 1; padding: 0 1; }
+#tabs Button.tab { width: 1fr; }
+#tabs Button.tab.cur { background: $primary; color: $on-primary; text-style: bold; }
+#cols { height: 1fr; }
+#col-now { width: 5fr; }
+#col-gpu { width: 4fr; scrollbar-size-vertical: 1; }
+#col-ahead { width: 5fr; }
+#headline { height: auto; margin: 0 0 1 0; }
+#now-scroll { height: 1fr; scrollbar-size-vertical: 1; }
+#now { height: auto; background: transparent; }
+#requests { height: auto; margin: 1 0 0 0; padding: 1 0 0 0; border-top: solid $line; }
+#ahead-head { height: auto; }
+#ahead { height: 1fr; background: transparent; scrollbar-size-vertical: 1; }
+Rows > Row { height: auto; padding: 0 1; margin: 0 0 1 0; background: $panel; border-left: thick $panel; }
+Rows > Row.-highlight { background: $panel; color: $foreground; text-style: none; border-left: thick $line; }
+Rows:focus > Row.-highlight { background: $panel; color: $foreground; text-style: none; border-left: thick $primary; background-tint: $primary 8%; }
+Rows > Row Static { height: auto; }
+Rows > Row.title { background: transparent; border-left: none; padding: 0; margin: 0; }
+#col-ahead .buttons { margin: 0; height: 1; }
+#col-ahead .buttons Button { margin: 0 1 0 0; min-width: 10; }
+#keys { height: auto; padding: 0 1; layout: horizontal; }
+.mid #keys Button.key, .narrow #keys Button.key { margin: 0; }
+
+#devices { height: auto; }
+.device { height: auto; border: none; border-top: solid $line; padding: 0; background: transparent; }
+
+/* narrow (a phone over SSH): one column at a time, switched by the tabs */
+.narrow #tabs { display: block; }
+.narrow .col { display: none; width: 100%; }
+.narrow #keys .extra { display: none; }
+.narrow.tab-now #col-now, .narrow.tab-gpu #col-gpu, .narrow.tab-ahead #col-ahead { display: block; }
+
+/* ---- dialogs ---- */
+ModalScreen { align: center middle; background: $background 65%; }
+.dialog { width: 90%; max-width: 64; height: auto; max-height: 92%; border: round $primary; border-title-color: $primary; border-title-style: bold; background: $surface; padding: 0 1; }
+.dialog Static { height: auto; margin: 0 0 1 0; }
+.dialog Input { width: 100%; background: $panel; padding: 0 1; margin: 0 0 1 0; }
+.dialog .choice { width: 100%; margin: 0 0 1 0; background: $panel; color: $foreground; content-align: left middle; text-align: left; border: none; height: 1; }
+.dialog .choice:focus { background: $primary; color: $on-primary; text-style: bold; }

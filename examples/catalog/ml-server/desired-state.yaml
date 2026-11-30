@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0
+# What should be running. `gdr drift` compares the box against this.
+engine:
+  # Pin a build: a floating tag can change what serves with no drift to show it.
+  image: ghcr.io/ggml-org/llama.cpp:server-cuda-b10331
+instances:
+  - profile: chat

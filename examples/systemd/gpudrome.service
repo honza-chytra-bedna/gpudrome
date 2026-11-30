@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# User unit. Expects the checkout in ~/gpudrome; boot persistence needs
+# `loginctl enable-linger`. The user must be in the docker group.
+[Unit]
+Description=gpudrome API
+
+[Service]
+Type=exec
+WorkingDirectory=%h/gpudrome
+ExecStart=%h/gpudrome/.venv/bin/python -m gpudrome
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

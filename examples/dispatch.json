@@ -1,0 +1,7 @@
+{
+  "upstream_url": "http://127.0.0.1:8081",
+  "reserved_interactive_slots": 1,
+  "tokens": {
+    "0000000000000000000000000000000000000000000000000000000000000000": "interactive"
+  }
+}

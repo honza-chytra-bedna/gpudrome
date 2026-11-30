@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# TLS in front of the loopback ports. Replace gpu.example.com with your name.
+gpu.example.com:443 {
+	reverse_proxy 127.0.0.1:8100
+}
+
+gpu.example.com:8443 {
+	reverse_proxy 127.0.0.1:8101 {
+		# Pass streamed answers through as they arrive.
+		flush_interval -1
+	}
+}

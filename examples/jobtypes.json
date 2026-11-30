@@ -1,0 +1,11 @@
+{
+  "types": {
+    "extraction": {
+      "profile": "chat",
+      "class": "bulk",
+      "sharing": "shareable",
+      "grace_s": 120,
+      "request": {"in_flight": 2}
+    }
+  }
+}

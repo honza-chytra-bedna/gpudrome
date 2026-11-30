@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Chytrá Bedna s.r.o.
+# SPDX-License-Identifier: Apache-2.0
+#
+# The local gate (`make check`) enforced on every PR. No branch filter on
+# pull_request: PRs in this repo stack on each other (feat/A -> feat/B -> main),
+# so restricting the base would skip every PR but the bottom one.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Exact version, not a floating major: setup-uv publishes no `v9` tag
+      # (it stopped shipping bare-major aliases after v7).
+      - uses: astral-sh/setup-uv@v9.0.0
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      # --locked, not `make install`: a uv.lock that no longer matches
+      # pyproject.toml is a CI failure, not something to silently re-resolve.
+      - name: Install (locked)
+        run: uv sync --locked
+
+      - name: ruff + mypy --strict + pytest
+        run: make check

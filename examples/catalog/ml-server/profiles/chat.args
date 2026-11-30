@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0
+# One flag per line, passed to llama-server. /models is <data root>/models/gguf.
+# No --host line: the manager adds its engine_bind_host (loopback by default).
+-m /models/your-model.gguf
+--port 8081
+--n-gpu-layers 999
+--ctx-size 8192
+--parallel 4
+--metrics

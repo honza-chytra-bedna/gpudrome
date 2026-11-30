@@ -1,0 +1,74 @@
+# SPDX-FileCopyrightText: 2026 Chytrá Bedna s.r.o.
+# SPDX-License-Identifier: Apache-2.0
+
+[project]
+name = "gpudrome"
+version = "0.1.0"
+description = "Management API and GPU dispatcher (beta) for one GPU box serving local models"
+readme = "README.md"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic-settings>=2.4",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "huggingface-hub>=0.34",
+]
+
+[project.optional-dependencies]
+# The terminal board (`top`). An extra on purpose: the server never imports it.
+tui = [
+    "textual>=8.2.8,<9",
+]
+
+[project.scripts]
+gpudrome = "gpudrome.cli:main"
+gdr = "gpudrome.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11",
+    "pytest>=8.3",
+    "pytest-asyncio>=1.0",
+    "pytest-textual-snapshot>=1.0",
+    # The `tui` extra again: CI installs the dev group only.
+    "textual>=8.2.8,<9",
+    "ruff>=0.6",
+    "types-pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gpudrome"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "N", "UP", "B", "A", "C4", "DTZ", "ISC", "PIE",
+    "PT", "RET", "SIM", "ARG", "PTH", "PL", "RUF", "S",
+]
+ignore = [
+    "S104",  # bind-all-interfaces: an explicit operator choice, see SECURITY.md
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "PLR2004"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

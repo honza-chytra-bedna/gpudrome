@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+# A one-shot batch run: `gdr run batch-example --wait`.
+image: python:3.12-slim
+argv: ["python", "-c", "print('hello from a batch run')"]
+port: 9300
+health_path: null
+gpu: false
+restart: "no"
